@@ -271,3 +271,33 @@
 
 })(jQuery);
 
+// form data
+
+/*==================== FORM DATA ====================*/
+const contactForm = document.getElementById("contact-form");
+const pesawat = document.getElementById("pesawat");
+
+const loader = document.querySelector(".loader");
+
+loader.style.display = "none";
+
+contactForm.addEventListener("submit", function (e) {
+  e.preventDefault();
+  loader.style.display = "block";
+  pesawat.style.display = "none";
+  const url = e.target.action;
+  const formData = new FormData(contactForm);
+
+  fetch(url, {
+    method: "POST",
+    body: formData,
+    mode: "no-cors",
+  })
+    .then(() => {
+      loader.style.display = "none";
+      pesawat.style.display = "block";
+
+      window.location.href = "/assets/html/thanks.html";
+    })
+    .catch((e) => alert("Error occured"));
+});
